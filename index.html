@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#6e58ff">
+  <meta name="description" content="Uno spazio condiviso per organizzare incontri e viaggi tra Roma e Torino.">
+  <title>Noi, tra Roma e Torino</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span>
+    <span class="tiny-heart h1">♥</span><span class="tiny-heart h2">♥</span><span class="tiny-heart h3">♥</span>
+  </div>
+
+  <section id="auth-screen" class="auth-screen hidden" aria-labelledby="auth-title">
+    <div class="auth-card glass">
+      <div class="brand-mark large" aria-hidden="true"><span>R</span><i>♥</i><span>T</span></div>
+      <p class="eyebrow">IL NOSTRO SPAZIO</p>
+      <h1 id="auth-title">Noi, tra Roma e Torino</h1>
+      <p class="auth-copy">Accedete con l’account condiviso per ritrovare gli stessi piani su entrambi i telefoni.</p>
+      <form id="auth-form" autocomplete="on">
+        <label>Email<input id="auth-email" type="email" autocomplete="username" required placeholder="Email condivisa"></label>
+        <label>PIN privato<input id="auth-pin" type="password" inputmode="numeric" autocomplete="current-password" minlength="6" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••"></label>
+        <button class="button primary wide" type="submit"><span>Entra nel nostro spazio</span><b aria-hidden="true">→</b></button>
+        <button id="send-recovery" class="recovery-button" type="button">Primo accesso o PIN dimenticato?</button>
+      </form>
+      <p id="auth-message" class="form-message" role="status"></p>
+      <p class="privacy-note">Il PIN viene verificato dal servizio di autenticazione e non è contenuto nei file del sito.</p>
+    </div>
+  </section>
+
+  <section id="password-screen" class="auth-screen hidden" aria-labelledby="password-title">
+    <div class="auth-card glass">
+      <div class="brand-mark large" aria-hidden="true"><span>R</span><i>♥</i><span>T</span></div>
+      <p class="eyebrow">PRIMO ACCESSO</p>
+      <h1 id="password-title">Scegli il vostro PIN</h1>
+      <p class="auth-copy">Imposta il PIN condiviso dopo aver aperto il collegamento ricevuto via email.</p>
+      <form id="password-form" autocomplete="off">
+        <label>Nuovo PIN<input id="new-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••"></label>
+        <label>Ripeti il PIN<input id="confirm-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="6" maxlength="6" pattern="[0-9]{6}" required placeholder="••••••"></label>
+        <button class="button primary wide" type="submit">Salva il PIN</button>
+      </form>
+      <p id="password-message" class="form-message" role="status"></p>
+      <p class="privacy-note">Il PIN viene inviato direttamente a Supabase Auth e non viene salvato dal sito.</p>
+    </div>
+  </section>
+
+  <div id="app" class="app-shell hidden">
+    <header class="topbar glass">
+      <button class="brand" data-view-target="home" aria-label="Vai alla home">
+        <span class="brand-mark"><span>R</span><i>♥</i><span>T</span></span>
+        <span><strong>Noi</strong><small>Roma ↔ Torino</small></span>
+      </button>
+      <nav class="desktop-nav" aria-label="Navigazione principale">
+        <button class="nav-item active" data-view-target="home">Oggi</button>
+        <button class="nav-item" data-view-target="calendar">Calendario</button>
+        <button class="nav-item" data-view-target="plans">Incontri</button>
+        <button class="nav-item" data-view-target="ideas">Idee</button>
+      </nav>
+      <div class="top-actions">
+        <span id="sync-pill" class="sync-pill" title="Stato sincronizzazione"><i></i><span>Locale</span></span>
+        <button id="identity-button" class="avatar-button" aria-label="Scegli chi sta usando il dispositivo">R</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="view-home" class="view active" data-view="home">
+        <div class="home-hero">
+          <div class="hero-copy">
+            <p class="eyebrow">IL PROSSIMO CAPITOLO</p>
+            <h1 id="hero-greeting">La distanza ha già una data di scadenza.</h1>
+            <p id="hero-subtitle">Scegliete insieme il prossimo incontro.</p>
+            <div class="hero-actions">
+              <button class="button primary" data-open-plan><span>Organizza un incontro</span><b>＋</b></button>
+              <button class="button soft" data-view-target="calendar">Guarda i turni</button>
+            </div>
+          </div>
+          <div id="countdown-card" class="countdown-card glass-dark">
+            <div class="route-art" aria-hidden="true">
+              <span class="city-dot rome"></span><svg viewBox="0 0 260 90" preserveAspectRatio="none"><path d="M14 67 C72 3 170 102 246 24"></path></svg><span class="moving-heart">♥</span><span class="city-dot turin"></span>
+            </div>
+            <div id="next-plan-label" class="next-label">Prossimo incontro</div>
+            <h2 id="next-plan-title">Da scegliere insieme</h2>
+            <p id="next-plan-meta">Roma ↔ Torino</p>
+            <div class="countdown" aria-label="Conto alla rovescia">
+              <div><strong id="cd-days">--</strong><span>giorni</span></div>
+              <div><strong id="cd-hours">--</strong><span>ore</span></div>
+              <div><strong id="cd-minutes">--</strong><span>min</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="stats-grid" class="stats-grid"></div>
+
+        <section class="section-block">
+          <div class="section-heading"><div><p class="eyebrow">IN ARRIVO</p><h2>I prossimi momenti insieme</h2></div><button class="text-button" data-view-target="plans">Vedi tutti →</button></div>
+          <div id="upcoming-grid" class="card-grid"></div>
+        </section>
+
+        <section class="section-block split-section">
+          <div class="suggestion-panel glass">
+            <div class="section-heading compact"><div><p class="eyebrow">SCELTA MIGLIORE</p><h2>Neve, legno e camino</h2></div><span class="sparkle">✦</span></div>
+            <p>Il 27 febbraio–1 marzo è la finestra con l’incastro migliore. Un solo giorno di ferie e tre giorni da vivere insieme.</p>
+            <div class="mini-facts"><span>❄ Gressan / Pila</span><span>♨ Vasca privata</span><span>🔥 Camino</span></div>
+            <button class="button primary" data-open-seed-plan="p-neve-20270227">Apri il viaggio</button>
+          </div>
+          <div class="quote-panel">
+            <span class="quote-mark">“</span>
+            <p>Tra una partenza e un ritorno, costruiamo qualcosa che ci somiglia.</p>
+            <small>Il vostro planner condiviso</small>
+          </div>
+        </section>
+      </section>
+
+      <section id="view-calendar" class="view" data-view="calendar">
+        <div class="page-heading">
+          <div><p class="eyebrow">TURNI E TEMPO INSIEME</p><h1>Calendario condiviso</h1><p>Ogni giorno mostra entrambi i turni e gli incontri pianificati.</p></div>
+          <div class="month-controls"><button id="month-prev" aria-label="Mese precedente">←</button><strong id="month-label"></strong><button id="month-next" aria-label="Mese successivo">→</button></div>
+        </div>
+        <div class="calendar-layout">
+          <div class="calendar-card glass">
+            <div class="calendar-legend"><span><i class="legend-dot roma"></i><b id="legend-roma">Roma</b></span><span><i class="legend-dot torino"></i><b id="legend-torino">Torino</b></span><span><i class="legend-dot together"></i>Insieme</span></div>
+            <div class="weekdays"><span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span></div>
+            <div id="calendar-grid" class="calendar-grid"></div>
+          </div>
+          <aside id="day-panel" class="day-panel glass"><p class="eyebrow">DETTAGLIO GIORNO</p><h2>Scegli una data</h2><p class="muted">Tocca un giorno del calendario per vedere turni, ferie e piani.</p></aside>
+        </div>
+      </section>
+
+      <section id="view-plans" class="view" data-view="plans">
+        <div class="page-heading">
+          <div><p class="eyebrow">DALLE IDEE AI BIGLIETTI</p><h1>Incontri e viaggi</h1><p>Proponete, scegliete e portate ogni piano fino alla partenza.</p></div>
+          <button class="button primary" data-open-plan><span>Nuovo piano</span><b>＋</b></button>
+        </div>
+        <div id="plan-filters" class="filter-row">
+          <button class="filter-chip active" data-filter="all">Tutti</button>
+          <button class="filter-chip" data-filter="proposta">Proposte</button>
+          <button class="filter-chip" data-filter="confermato">Confermati</button>
+          <button class="filter-chip" data-filter="prenotato">Prenotati</button>
+          <button class="filter-chip" data-filter="idea">Idee</button>
+        </div>
+        <div id="plans-grid" class="plans-grid"></div>
+        <div id="plans-empty" class="empty-state hidden"><span>♡</span><h2>Il prossimo piano parte da qui</h2><p>Aggiungete un incontro o trasformate una destinazione in viaggio.</p><button class="button primary" data-open-plan>Nuovo piano</button></div>
+      </section>
+
+      <section id="view-ideas" class="view" data-view="ideas">
+        <div class="page-heading">
+          <div><p class="eyebrow">POSTI CHE CI CHIAMANO</p><h1>Destinazioni da scegliere</h1><p>Mettete un cuore alle preferite e trasformatele in un viaggio quando siete pronti.</p></div>
+          <button class="button primary" id="open-idea"><span>Aggiungi un posto</span><b>＋</b></button>
+        </div>
+        <div id="ideas-grid" class="ideas-grid"></div>
+      </section>
+
+      <section id="view-settings" class="view" data-view="settings">
+        <div class="page-heading"><div><p class="eyebrow">IL VOSTRO SPAZIO</p><h1>Impostazioni</h1><p>Personalizzate nomi, identità del dispositivo e dati condivisi.</p></div></div>
+        <div class="settings-grid">
+          <form id="couple-form" class="settings-card glass">
+            <h2>Voi due</h2>
+            <div class="form-grid two"><label>Nome persona a Roma<input id="setting-roma-name" required></label><label>Nome persona a Torino<input id="setting-torino-name" required></label></div>
+            <div class="form-grid two"><label>Città di partenza<input id="setting-roma-city" required></label><label>Città di partenza<input id="setting-torino-city" required></label></div>
+            <label>Data speciale<input id="setting-anniversary" type="date"></label>
+            <button class="button primary" type="submit">Salva le modifiche</button>
+          </form>
+          <section class="settings-card glass">
+            <h2>Questo dispositivo</h2>
+            <p class="muted">Serve per mostrare chi propone, vota o completa una voce.</p>
+            <div id="identity-choices" class="identity-choices"></div>
+            <h3>Sincronizzazione</h3>
+            <p id="cloud-description" class="muted"></p>
+            <button id="logout-button" class="button soft hidden">Esci dall’account</button>
+          </section>
+          <section class="settings-card glass">
+            <h2>Copia di sicurezza</h2>
+            <p class="muted">Esporta tutti i piani in un file oppure importa una copia precedente.</p>
+            <div class="stack-actions"><button id="export-button" class="button soft">Esporta dati</button><label class="button soft file-button">Importa dati<input id="import-input" type="file" accept="application/json"></label></div>
+            <button id="reset-button" class="danger-link">Ripristina i dati iniziali</button>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <button id="floating-add" class="floating-add" data-open-plan aria-label="Aggiungi un piano">＋</button>
+    <nav class="mobile-nav glass" aria-label="Navigazione mobile">
+      <button class="active" data-view-target="home"><span>⌂</span><small>Oggi</small></button>
+      <button data-view-target="calendar"><span>□</span><small>Calendario</small></button>
+      <button data-view-target="plans"><span>♡</span><small>Incontri</small></button>
+      <button data-view-target="ideas"><span>✦</span><small>Idee</small></button>
+      <button data-view-target="settings"><span>⚙</span><small>Altro</small></button>
+    </nav>
+  </div>
+
+  <dialog id="plan-dialog" class="modal">
+    <form id="plan-form" method="dialog" class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">ORGANIZZIAMO</p><h2 id="plan-modal-title">Nuovo piano</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Chiudi">×</button></div>
+      <input id="plan-id" type="hidden">
+      <div class="type-toggle"><button type="button" data-plan-type="incontro" class="active">♡ Incontro</button><button type="button" data-plan-type="viaggio">✈ Viaggio</button></div>
+      <input id="plan-type" type="hidden" value="incontro">
+      <div class="form-grid two"><label>Titolo<input id="plan-title" required placeholder="Weekend insieme"></label><label>Destinazione<input id="plan-destination" required placeholder="Torino"></label></div>
+      <div class="form-grid two"><label>Dal<input id="plan-start" type="date" required></label><label>Al<input id="plan-end" type="date" required></label></div>
+      <div class="form-grid two"><label>Direzione<select id="plan-direction"><option value="roma-torino">Roma → Torino</option><option value="torino-roma">Torino → Roma</option><option value="insieme">Partiamo insieme</option></select></label><label>Stato<select id="plan-status"><option value="idea">Idea</option><option value="proposta">Proposta</option><option value="confermato">Confermato</option><option value="prenotato">Prenotato</option><option value="completato">Completato</option></select></label></div>
+      <div class="form-grid two"><label>Budget previsto (€)<input id="plan-budget" type="number" min="0" step="1" placeholder="0"></label><label>Costo reale (€)<input id="plan-actual" type="number" min="0" step="1" placeholder="0"></label></div>
+      <div class="form-grid two"><label>Ferie di<select id="plan-leave-who"><option value="">Nessuna</option><option value="roma">Persona a Roma</option><option value="torino">Persona a Torino</option></select></label><label>Giorno di ferie<input id="plan-leave-date" type="date"></label></div>
+      <label>Note<textarea id="plan-notes" rows="3" placeholder="Orari, idee, cose da ricordare..."></textarea></label>
+      <div class="form-grid two"><label>Link trasporto<input id="plan-transport" type="url" placeholder="https://..."></label><label>Link alloggio<input id="plan-accommodation" type="url" placeholder="https://..."></label></div>
+      <section class="tasks-editor"><div class="tasks-heading"><h3>Checklist</h3><button id="add-task" type="button" class="text-button">＋ Aggiungi</button></div><div id="task-list"></div></section>
+      <div class="modal-actions"><button id="delete-plan" type="button" class="danger-link hidden">Elimina</button><span></span><button type="button" class="button soft" data-close-dialog>Annulla</button><button type="submit" class="button primary">Salva piano</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="idea-dialog" class="modal">
+    <form id="idea-form" method="dialog" class="modal-card small-modal">
+      <div class="modal-heading"><div><p class="eyebrow">NUOVA ISPIRAZIONE</p><h2>Un posto da scoprire</h2></div><button type="button" class="icon-button" data-close-dialog aria-label="Chiudi">×</button></div>
+      <label>Nome del posto<input id="idea-title" required placeholder="Una baita, una città, un rifugio..."></label>
+      <label>Località<input id="idea-place" required placeholder="Valle d'Aosta"></label>
+      <div class="form-grid two"><label>Prezzo stimato (€)<input id="idea-price" type="number" min="0"></label><label>Etichetta<input id="idea-tag" placeholder="Romantico, economico..."></label></div>
+      <label>Perché ci piace<textarea id="idea-description" rows="3"></textarea></label>
+      <label>Link<input id="idea-url" type="url" placeholder="https://..."></label>
+      <div class="modal-actions"><button type="button" class="button soft" data-close-dialog>Annulla</button><button type="submit" class="button primary">Aggiungi idea</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="modal confirm-modal">
+    <div class="modal-card small-modal"><div class="confirm-icon">!</div><h2 id="confirm-title">Confermi?</h2><p id="confirm-text"></p><div class="modal-actions centered"><button id="confirm-cancel" class="button soft">Annulla</button><button id="confirm-ok" class="button danger">Conferma</button></div></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status"></div>
+  <div id="heart-burst" class="heart-burst" aria-hidden="true"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+  <script src="config.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

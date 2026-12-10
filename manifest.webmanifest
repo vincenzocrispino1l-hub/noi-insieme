@@ -1,0 +1,14 @@
+{
+  "name": "Noi, tra Roma e Torino",
+  "short_name": "Noi",
+  "description": "Planner condiviso per incontri e viaggi.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8f6ff",
+  "theme_color": "#6e58ff",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

@@ -1,0 +1,1 @@
+window.COUPLE_DATA = {"generatedAt":"","coverage":{"start":"","end":""},"defaultCouple":{"roma":{"name":"Roma","city":"Roma","color":"#ff6f91"},"torino":{"name":"Torino","city":"Torino","color":"#6c8cff"},"anniversary":""},"schedule":[],"seedPlans":[],"seedIdeas":[]};
