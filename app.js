@@ -248,6 +248,9 @@
       if (!day) return;
       selectedDate = day.dataset.date;
       renderCalendar();
+      if (window.matchMedia('(max-width: 790px)').matches) {
+        requestAnimationFrame(() => $('#day-panel').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+      }
     });
     $('#day-panel').addEventListener('click', event => {
       const plan = event.target.closest('[data-plan-id]');
