@@ -1,4 +1,4 @@
-const CACHE = 'noi-insieme-v2';
+const CACHE = 'noi-insieme-v3';
 const ASSETS = ['./','./index.html','./styles.css','./app.js','./config.js','./data.js','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install', event => {
